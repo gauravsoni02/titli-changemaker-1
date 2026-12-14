@@ -1,2 +1,2 @@
 /* App-level overrides */
-.App { min-height: 100vh; background: #FFFBF7; }
+.App { min-height: 100vh; background: var(--surface-page); }

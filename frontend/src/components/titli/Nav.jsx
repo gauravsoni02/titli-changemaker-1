@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { NAV } from "@/constants/testIds";
+import { AuthNav } from "./AuthNav";
 
 const LINKS = [
   { id: "how", label: "How it Works", href: "#how" },
@@ -35,12 +36,12 @@ export function Nav({ onRegisterSchool }) {
         width: scrolled ? "min(1120px, calc(100vw - 32px))" : "100vw",
         height: "70px",
         borderRadius: scrolled ? (mobileOpen ? "24px" : "100px") : "0px",
-        backgroundColor: scrolled ? "rgba(255,255,255,0.95)" : "rgba(255,255,255,1)",
+        backgroundColor: scrolled ? "var(--nav-scrolled)" : "var(--nav-background)",
         boxShadow: scrolled ? "0 10px 30px rgba(236,90,153,0.10)" : "0 2px 6px rgba(0,0,0,0.04)",
         backdropFilter: scrolled ? "blur(12px)" : "blur(0px)",
         WebkitBackdropFilter: scrolled ? "blur(12px)" : "blur(0px)",
-        paddingLeft: scrolled ? "24px" : "clamp(20px, 5vw, 64px)",
-        paddingRight: scrolled ? "16px" : "clamp(20px, 5vw, 64px)",
+        paddingLeft: scrolled ? "clamp(12px, 2vw, 24px)" : "clamp(20px, 5vw, 64px)",
+        paddingRight: scrolled ? "clamp(8px, 1.5vw, 16px)" : "clamp(20px, 5vw, 64px)",
       }}
     >
       <a
@@ -52,13 +53,13 @@ export function Nav({ onRegisterSchool }) {
           src="/titli-logo.png"
           alt="Titli Foundation"
           className="transition-all duration-500 ease-titli"
-          style={{ width: scrolled ? "124px" : "150px", height: "auto" }}
+          style={{ width: scrolled ? "min(124px, 24vw)" : "min(150px, 24vw)", height: "auto" }}
           draggable={false}
         />
       </a>
 
       {/* Desktop Menu Links */}
-      <div className="hidden md:flex items-center gap-1 lg:gap-2">
+      <div className="hidden xl:flex items-center gap-1 lg:gap-2">
         {LINKS.map((l) => (
           <a
             key={l.id}
@@ -70,20 +71,7 @@ export function Nav({ onRegisterSchool }) {
             {l.label}
           </a>
         ))}
-        <a
-          href="/login"
-          data-testid="nav-signin"
-          className="inline-flex items-center gap-1.5 px-3 lg:px-4 py-2 text-[13px] font-medium text-black/55 hover:text-[#EC5A99] transition-colors duration-200 whitespace-nowrap group"
-        >
-          <img
-            src="/titli-butterfly.png"
-            alt=""
-            aria-hidden
-            draggable={false}
-            className="w-4 h-4 transition-transform duration-500 ease-titli group-hover:scale-110 group-hover:rotate-6"
-          />
-          Sign in
-        </a>
+        <AuthNav />
         <button
   onClick={onRegisterSchool}
   data-testid={NAV.donate}
@@ -94,15 +82,9 @@ export function Nav({ onRegisterSchool }) {
 </button>
       </div>
 
-      {/* Mobile Actions: Register CTA + 3-Dot Menu Button */}
-      <div className="flex md:hidden items-center gap-2">
-        <button
-          onClick={onRegisterSchool}
-          data-testid={`${NAV.donate}-mobile`}
-          className="px-3.5 py-1.5 text-[13px] font-semibold text-white bg-[#EC5A99] rounded-[10px] shadow-sm active:scale-95 transition-transform"
-        >
-          Register
-        </button>
+      {/* Mobile account control and navigation menu */}
+      <div className="flex xl:hidden items-center gap-2">
+        <AuthNav mobile />
 
         {/* 3-Dot Menu Button */}
         <button
@@ -140,15 +122,6 @@ export function Nav({ onRegisterSchool }) {
               </a>
             ))}
             <div className="h-px bg-black/5 my-1" />
-            <a
-              href="/login"
-              data-testid="nav-signin"
-              onClick={() => setMobileOpen(false)}
-              className="px-3 py-2 text-[14px] font-medium text-black/70 hover:text-[#EC5A99] hover:bg-[#FFF2F7] rounded-xl transition-colors flex items-center gap-2"
-            >
-              <img src="/titli-butterfly.png" alt="" className="w-4 h-4" />
-              Sign in
-            </a>
             <button
               onClick={() => {
                 setMobileOpen(false);

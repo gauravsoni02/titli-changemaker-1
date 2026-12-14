@@ -29,7 +29,7 @@ export function Hero({ onRegisterSchool, onStartFundraiser }) {
       ref={ref}
       data-testid={HERO.section}
       className="relative min-h-[100vh] pt-[110px] pb-24 overflow-hidden"
-      style={{ background: "linear-gradient(180deg, #FEF1F8 0%, #FEF1F8 60%, #FFFBF7 100%)" }}
+      style={{ background: "linear-gradient(180deg, var(--surface-pink) 0%, var(--surface-pink) 60%, var(--surface-page) 100%)" }}
     >
       
       <div className="absolute inset-0 grain pointer-events-none" />
@@ -56,21 +56,7 @@ export function Hero({ onRegisterSchool, onStartFundraiser }) {
             
           </motion.div>
 
-          {/* Floating stat pill under image */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 1.3 }}
-            className="absolute -top-2 lg:top-auto lg:-bottom-4 right-2 lg:-right-6 max-w-[240px] rounded-[20px] p-4 bg-white shadow-lift border border-[#FFC5DE]"
-          >
-            <div className="flex items-center gap-3">
-             <div className="w-10 h-10 rounded-full bg-[#C63F78] flex items-center justify-center text-white font-extrabold">42</div>
-              <div>
-                <div className="text-[13px] font-semibold text-[#111]">schools raising</div>
-                <div className="text-[11px] text-black/50">right now, live</div>
-              </div>
-            </div>
-          </motion.div>
+          
         </div>
 
         {/* RIGHT — copy */}

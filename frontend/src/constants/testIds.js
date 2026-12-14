@@ -1,3 +1,5 @@
+export * from "./testIds/auth";
+
 export const HOME = {
   emergentLink: "emergent-link",
   donateBtn: "donate-btn",
