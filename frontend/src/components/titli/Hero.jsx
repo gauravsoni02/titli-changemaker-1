@@ -75,6 +75,17 @@ export function Hero({ onRegisterSchool, onStartFundraiser }) {
 
         {/* RIGHT — copy */}
         <div className="col-span-12 lg:col-span-6 order-1 lg:order-2">
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
+            className="mb-6"
+          >
+            <EyebrowLabel>Titli Changemakers</EyebrowLabel>
+            <div className="mt-3 font-sans font-bold text-[18px] md:text-[22px] leading-[1.3] text-[#111]">
+              Where Young Minds Come Together for a Bigger Cause.
+            </div>
+          </motion.div>
           <motion.h1
             data-testid={HERO.headline}
             variants={container}
@@ -113,8 +124,9 @@ export function Hero({ onRegisterSchool, onStartFundraiser }) {
             className="mt-6 max-w-[520px] text-[16px] md:text-[18px] leading-[1.6] text-[#4A4A4A] font-body"
           >
             Titli Foundation stands against period poverty across India. Now,
-            your school can join the movement — students launch fundraisers,
-            we deliver menstrual dignity to underprivileged girls in your name.
+            your school can be part of this movement. Empower students to lead
+            fundraisers and help make menstrual health support accessible to
+            girls in underserved communities.
           </motion.p>
 
           <motion.div
@@ -133,7 +145,7 @@ export function Hero({ onRegisterSchool, onStartFundraiser }) {
               onClick={onStartFundraiser}
               data-testid={HERO.ctaSecondary}
             >
-              I&apos;m a student — start fundraising
+              I&apos;m a student
             </TitliButton>
           </motion.div>
 
@@ -147,7 +159,7 @@ export function Hero({ onRegisterSchool, onStartFundraiser }) {
         className="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-3 text-[11px] uppercase tracking-[0.28em] text-black/40 font-semibold"
       >
         <span className="w-px h-8 bg-black/25 animate-pulse" />
-        Scroll to see how it works
+        Keep scrolling. Your Changemaker journey awaits.
       </motion.div>
     </section>
   );

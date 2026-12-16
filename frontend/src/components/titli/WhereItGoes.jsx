@@ -155,11 +155,11 @@ export function WhereItGoes() {
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-14">
           <div>
             <h2 className="mt-0 font-sans font-extrabold text-[42px] md:text-[64px] leading-[1.02] tracking-tight balance max-w-[760px] text-[#111]">
-              Actual towns. Actual girls. Actual receipts.
+              Together, we can make a difference beyond our classrooms.
             </h2>
             <p className="mt-6 text-[16px] md:text-[18px] text-[#4A4A4A] leading-[1.65] max-w-[560px] font-body">
-              Every fundraiser is routed to one of Titli&apos;s live deployment
-              locations. Click any card to see the field report.
+              Discover Titli&apos;s work across communities and the impact of our
+              collective efforts. Click any card to explore its field report.
             </p>
           </div>
           <div className="hidden md:flex items-center gap-3">
