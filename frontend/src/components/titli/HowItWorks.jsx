@@ -7,23 +7,18 @@ import { ScribbleWord } from "./ScriptAccent";
 const STEPS_DATA = [
   {
     n: "01",
-    title: "Bring your school on board.",
-    body: "Your school joins Titli Changemakers, allowing students to be part of a meaningful social-impact programme.",
+    title: "Your school registers.",
+    body: "A quick five-minute form. You'll get a dedicated Titli coordinator, a school dashboard, and a page for every class to run its own fundraiser.",
   },
   {
     n: "02",
-    title: "Learn, engage and get inspired.",
-    body: "Through orientation and interactive sessions, students explore menstrual health, gender equity, leadership and responsible fundraising.",
+    title: "Students launch fundraisers.",
+    body: "Each class or student gets a shareable link. They rally parents, alumni, and family — no competition, no leaderboards, just collective momentum.",
   },
   {
     n: "03",
-    title: "Turn learning into action.",
-    body: "Students launch fundraising campaigns, bringing their communities together with guidance and mentorship from Titli.",
-  },
-  {
-    n: "04",
-    title: "Celebrate the impact.",
-    body: "The journey concludes with a closing ceremony, celebrating students' efforts and the difference their contributions make.",
+    title: "Titli delivers dignity — in your name.",
+    body: "Every rupee raised buys menstrual cups, sanitary pads, and community workshops. Your school gets a field report with photographs from the girls you helped.",
   },
 ];
 
@@ -37,13 +32,13 @@ export function HowItWorks() {
       <div className="titli-container">
         <div className="max-w-[760px]">
           <h2 className="mt-0 font-sans font-extrabold text-[42px] md:text-[64px] leading-[1.02] tracking-tight balance text-[#111]">
-            From learning to
+            From your assembly hall
             <br />
-            <ScribbleWord rotate={-4} size={1}>leading change</ScribbleWord>
+            to <ScribbleWord rotate={-4} size={1}>her hands</ScribbleWord>.
           </h2>
           <p className="mt-6 text-[16px] md:text-[18px] text-[#4A4A4A] leading-[1.65] max-w-[560px] font-body">
-            It begins with a school. It grows with its students. Together, they
-            learn, lead and create change through Titli Changemakers.
+            No middlemen, no confusion. A single, direct pipeline from your
+            school community to the girls who need it most.
           </p>
         </div>
 

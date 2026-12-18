@@ -29,7 +29,7 @@ export function ForSchools({ onRegister }) {
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-16">
           <div>
             <h2 className="mt-0 font-sans font-extrabold text-[42px] md:text-[64px] leading-[1.02] tracking-tight balance max-w-[720px] text-[#111]">
-              &ldquo;Make your school part of the fight against period poverty.&rdquo;
+              Everything your school gets. Nothing you pay.
             </h2>
           </div>
           <TitliButton size="lg" onClick={onRegister}>Register your school →</TitliButton>
@@ -42,11 +42,11 @@ export function ForSchools({ onRegister }) {
             <div className="relative p-8 md:p-12 flex flex-col justify-end h-full min-h-[440px]">
           
               <h3 className="font-sans font-extrabold text-[28px] md:text-[40px] leading-[1.1] balance max-w-[440px]">
-                A dashboard that keeps you in the loop.
+                A live dashboard for every coordinator.
               </h3>
             <p className="mt-4 max-w-[400px] text-[15px] text-white/80 leading-[1.65]">
-                Track student participation, fundraising progress and
-                contributions, all in one place.
+                Track how many students launched, how much has been raised, who to
+                thank. Export tax-exempt receipts in one click.
               </p>
             </div>
           </Card>
@@ -56,11 +56,14 @@ export function ForSchools({ onRegister }) {
               <div>
                 
                 <h3 className="font-sans font-extrabold text-[28px] md:text-[36px] leading-[1.05] text-[#111]">
-                  No cost to your school.
+                  Free to run.
+                  <br />
+                  Forever.
                 </h3>
                 <p className="mt-4 text-[15px] text-[#4A4A4A] leading-[1.65] font-body">
-                  Participating in Titli Changemakers comes at no annual cost to
-                  your school.
+                  Your school pays nothing, ever. 100% of raised funds route to
+                  Titli's field work. Platform costs are underwritten by our
+                  founding donors.
                 </p>
               </div>
               <div className="mt-8 font-sans font-extrabold text-[72px] leading-none text-[#EC5A99]">
@@ -74,11 +77,13 @@ export function ForSchools({ onRegister }) {
               <div>
              
                 <h3 className="font-sans font-extrabold text-[24px] md:text-[28px] leading-[1.1] text-[#111]">
-                  80G receipts for eligible donors.
+                  80G receipts.
+                  <br/>
+                  Instant. Every donor.
                 </h3>
               </div>
               <div className="mt-6 text-[13px] text-[#4A4A4A]">
-                Donors receive receipts for their contributions, making the fundraising process transparent.
+                Auto-issued to parents, alumni, and family who contribute.
               </div>
             </div>
           </Card>
@@ -88,11 +93,11 @@ export function ForSchools({ onRegister }) {
               <div>
           
                 <h3 className="font-sans font-extrabold text-[24px] md:text-[28px] leading-[1.1] text-[#111]">
-                  A dedicated Titli coordinator.
+                  A named coordinator on WhatsApp.
                 </h3>
               </div>
               <div className="mt-6 text-[13px] text-[#4A4A4A]">
-                Get a designated point of contact to guide your school throughout the programme.
+                Real human, same person, whole year.
               </div>
             </div>
           </Card>
@@ -106,12 +111,8 @@ export function ForSchools({ onRegister }) {
                
                 <div>
                   <h3 className="font-sans font-extrabold text-[20px] leading-[1.15] text-[#111]">
-                    See the impact you&apos;ve helped create.
+                    A photo & signature from every girl you helped.
                   </h3>
-                  <p className="mt-3 text-[13px] text-[#4A4A4A] leading-[1.5]">
-                    Receive updates from Titli about the communities and girls
-                    supported through your school&apos;s efforts.
-                  </p>
                 </div>
               </div>
             </div>
