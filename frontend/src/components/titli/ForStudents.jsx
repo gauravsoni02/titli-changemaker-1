@@ -6,12 +6,12 @@ import { ScribbleWord } from "./ScriptAccent";
 const IMG = "https://www.titlifoundation.in/images/caro%201.png";
 
 const PERKS = [
-  { icon: "✎", label: "Your own fundraising page to share your campaign and spread the word." },
-  { icon: "⌁", label: "Easy sharing tools with campaign links and QR codes." },
-  { icon: "❤︎", label: "Guidance and mentorship to help you throughout your fundraising journey." },
-  { icon: "✦", label: "Skills that go beyond fundraising — leadership, communication and storytelling." },
-  { icon: "◐", label: "Recognition for your efforts with certificates and opportunities to grow with Titli." },
-  { icon: "☺", label: "See the impact you create through updates on the initiatives your efforts support." },
+  { icon: "✎", label: "A campaign page in 60 seconds" },
+  { icon: "⌁", label: "Share link, WhatsApp story, QR code" },
+  { icon: "❤︎", label: "Real-time counter — no leaderboards, no comparison" },
+  { icon: "✦", label: "Certificate for every campaign, not just the top ones" },
+  { icon: "◐", label: "Group with friends, split the effort" },
+  { icon: "☺", label: "Learn what your money actually did" },
 ];
 
 export function ForStudents({ onStart }) {
@@ -43,10 +43,9 @@ export function ForStudents({ onStart }) {
               <ScribbleWord rotate={-3}>your voice</ScribbleWord>.
             </h2>
             <p className="mt-6 text-[16px] md:text-[18px] text-[#4A4A4A] leading-[1.65] max-w-[520px] font-body">
-              You don&apos;t have to be an expert to create change. All you need
-              is a cause you believe in and the willingness to take the first
-              step. With Titli Changemakers, turn your ideas into action, bring
-              people together and stand up for menstrual health and dignity.
+              We built this for students, not for competition. Every campaign
+              matters. Every rupee lands. Raise ten or ten thousand — a girl
+              somewhere in India gets to sit through class without shame.
             </p>
 
             <ul className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4">
