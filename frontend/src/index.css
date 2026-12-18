@@ -5,6 +5,10 @@
 @tailwind utilities;
 
 :root {
+    --surface-page: #FFFBF7;
+    --surface-pink: #FEF1F8;
+    --nav-background: #fff;
+    --nav-scrolled: rgba(255, 255, 255, 0.95);
     --background: 33 55% 98%;
     --foreground: 0 0% 4%;
     --card: 0 0% 100%;
@@ -30,8 +34,8 @@
 html { scroll-behavior: smooth; }
 
 html, body {
-    background: #FFFBF7;
-    color: #1a1a1a;
+    background: var(--surface-page);
+    color: hsl(var(--foreground));
     font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -93,5 +97,5 @@ input[type=number] { -moz-appearance: textfield; }
 
 @layer base {
     * { border-color: hsl(var(--border)); }
-    body { background: #FFFBF7; color: #1a1a1a; }
+    body { background: var(--surface-page); color: hsl(var(--foreground)); }
 }

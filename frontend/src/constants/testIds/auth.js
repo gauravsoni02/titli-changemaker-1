@@ -20,6 +20,7 @@ export const LOGIN = {
 };
 
 export const REGISTER = {
+	organizationCodeInput: 'register-organization-code-input',
 	nameInput: 'register-name-input',
 	emailInput: 'register-email-input',
 	passwordInput: 'register-password-input',
