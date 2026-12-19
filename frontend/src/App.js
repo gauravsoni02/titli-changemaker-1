@@ -18,6 +18,7 @@ import { Footer } from "@/components/titli/Footer";
 import { AuthProvider, useAuth } from "@/auth/AuthContext";
 
 import AuthPage from "@/pages/AuthPage";
+import AdminPage from "@/pages/AdminPage";
 import DashboardPage from "@/pages/DashboardPage";
 import SchoolRegisterPage from "@/pages/SchoolRegisterPage";
 import StudentFundraiserPage from "@/pages/StudentFundraiserPage";
@@ -108,6 +109,8 @@ function App() {
     <BrowserRouter>
       <AuthProvider>
         <Routes>
+          <Route path="/admin" element={<AdminPage />} />
+          <Route path="/admin/login" element={<AdminPage />} />
 
           {/* Landing page */}
           <Route

@@ -91,6 +91,7 @@ export default function LoginPage() {
         </p>
         Not registered yet?{" "}
         <Link to="/" className="text-[#EC5A99] font-semibold hover:underline">Register your school</Link>
+        <p className="mt-3"><Link to="/admin" className="text-[#EC5A99] font-semibold hover:underline">Admin sign in</Link></p>
       </div>
     </>
   );

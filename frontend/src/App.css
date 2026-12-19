@@ -1,2 +1,174 @@
 /* App-level overrides */
 .App { min-height: 100vh; background: var(--surface-page); }
+
+.landing-nav {
+  top: clamp(12px, 1.3vw, 24px);
+  width: calc(100% - clamp(24px, 6vw, 112px));
+  height: 82px;
+  padding-inline: clamp(12px, 1.45vw, 28px);
+  border: 1px solid rgba(246, 172, 204, .65);
+  background: linear-gradient(105deg, rgba(57, 20, 39, .76), rgba(43, 26, 26, .6));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 6px 20px rgba(27, 12, 21, .18);
+}
+.landing-nav[data-scrolled="true"] {
+  top: 16px;
+  width: min(1120px, calc(100% - 32px));
+  padding-inline: clamp(12px, 1.4vw, 24px);
+  background: var(--nav-scrolled);
+  box-shadow: 0 10px 30px rgba(236, 90, 153, .1);
+}
+.landing-nav-logo { width: 196px; height: auto; }
+.landing-nav[data-scrolled="false"] .landing-nav-logo { filter: brightness(0) invert(1); }
+.landing-nav[data-scrolled="false"] .landing-nav-links > a,
+.landing-nav[data-scrolled="false"] button[aria-controls="landing-mobile-menu"] { color: #fff; }
+.landing-nav[data-scrolled="false"] button[aria-controls="landing-mobile-menu"]:hover,
+.landing-nav[data-scrolled="false"] button[aria-controls="landing-mobile-menu"]:active { background: rgba(255, 255, 255, .14); }
+
+.landing-nav[data-scrolled="false"] .auth-nav {
+  background: rgba(33, 17, 23, .22);
+  border-color: rgba(255, 255, 255, .75);
+  padding: 0;
+  transition: border-color 200ms ease;
+}
+.landing-nav[data-scrolled="false"] .auth-nav-highlight {
+  inset: 0 auto 0 0;
+  width: 50%;
+  background: rgba(246, 202, 213, .27);
+  box-shadow: none;
+}
+.landing-nav[data-scrolled="false"] .auth-nav-highlight[data-side="left"] { border-radius: 999px 0 0 999px; }
+.landing-nav[data-scrolled="false"] .auth-nav-highlight[data-side="right"] { border-radius: 0 999px 999px 0; }
+.landing-nav[data-scrolled="false"] .auth-nav:hover .auth-nav-highlight,
+.landing-nav[data-scrolled="false"] .auth-nav:focus-within .auth-nav-highlight { background: rgba(246, 202, 213, .34); }
+.landing-nav[data-scrolled="false"] .auth-nav a { color: #fff; }
+.landing-nav[data-scrolled="false"] .auth-nav img { filter: brightness(0) invert(1); }
+.landing-nav[data-scrolled="false"] .landing-nav-register { background: #bf3165; }
+.landing-nav[data-scrolled="false"] .landing-nav-register:hover { background: #a92959; transform: translateY(-1px); }
+.landing-nav[data-scrolled="false"] .landing-nav-register:active { transform: translateY(0); }
+.landing-nav[data-scrolled="false"] > a:focus-visible,
+.landing-nav[data-scrolled="false"] .landing-nav-links a:focus-visible,
+.landing-nav[data-scrolled="false"] .auth-nav a:focus-visible,
+.landing-nav[data-scrolled="false"] .landing-nav-register:focus-visible,
+.landing-nav[data-scrolled="false"] button[aria-controls="landing-mobile-menu"]:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+@media (min-width: 1280px) {
+  .landing-nav[data-scrolled="false"] .landing-nav-logo { width: clamp(196px, 15.7vw, 270px); }
+  .landing-nav[data-scrolled="false"] .landing-nav-links { gap: clamp(8px, 1.05vw, 18px); }
+  .landing-nav[data-scrolled="false"] .landing-nav-links > a {
+    font-size: clamp(15px, 1.23vw, 21px);
+    font-weight: 700;
+  }
+  .landing-nav[data-scrolled="false"] .auth-nav {
+    width: clamp(174px, 13vw, 222px);
+    font-size: clamp(14px, 1vw, 17px);
+    font-weight: 700;
+  }
+  .landing-nav[data-scrolled="false"] .auth-nav a { padding-block: 11px; }
+  .landing-nav[data-scrolled="false"] .landing-nav-register {
+    margin-left: 0;
+    padding: 11px clamp(18px, 1.65vw, 28px);
+    font-size: clamp(14px, 1vw, 17px);
+    font-weight: 700;
+  }
+}
+#how, #schools, #students, #impact { scroll-margin-top: 100px; }
+
+/* Photo-led landing hero; the remaining home sections keep their own styles. */
+.changemakers-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: max(762px, 100svh);
+  overflow: hidden;
+  isolation: isolate;
+  background: #351b28;
+  color: #fff;
+}
+
+.changemakers-hero-photo {
+  position: absolute;
+  z-index: -3;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.changemakers-hero-shade {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(57, 17, 36, .94) 0%, rgba(53, 19, 34, .84) 18%, rgba(45, 23, 31, .59) 35%, rgba(36, 24, 29, .13) 64%, transparent 100%);
+}
+
+.changemakers-hero-content {
+  width: 100%;
+  padding: 192px clamp(24px, 3.6vw, 76px) 92px;
+}
+
+.changemakers-hero-title {
+  margin: 0;
+  font-size: clamp(66px, 7.4vw, 132px);
+  font-weight: 400;
+  letter-spacing: -.045em;
+  line-height: .94;
+  text-transform: uppercase;
+}
+
+.changemakers-hero-title span { display: block; }
+.changemakers-hero-title span + span { margin-top: 0; color: #f6c4d6; }
+
+.changemakers-hero-tagline {
+  max-width: 1050px;
+  margin-top: 24px;
+  font-size: clamp(22px, 2vw, 36px);
+  font-weight: 600;
+  letter-spacing: -.025em;
+  line-height: 1.35;
+}
+
+.changemakers-hero-description {
+  max-width: 690px;
+  margin-top: 24px;
+  font-size: clamp(18px, 1.4vw, 24px);
+  font-weight: 500;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.changemakers-hero-actions { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 42px; }
+.changemakers-hero-actions > button { min-height: 66px; padding: 16px 42px; font-size: clamp(17px, 1.35vw, 23px); }
+.changemakers-hero-primary { background: #d44880; box-shadow: none; }
+.changemakers-hero-primary:hover { background: #bd376b; }
+.changemakers-hero-secondary { border-color: rgba(255, 255, 255, .9); }
+
+@media (max-width: 1279px) { .landing-nav-logo { width: 170px; } }
+@media (max-width: 1023px) {
+  .changemakers-hero { min-height: max(782px, 100svh); }
+  .changemakers-hero-photo { width: 100%; object-position: 60% 35%; }
+  .changemakers-hero-shade { background: linear-gradient(90deg, rgba(43, 16, 30, .94), rgba(43, 16, 30, .75) 45%, rgba(43, 16, 30, .22)); }
+  .changemakers-hero-title { font-size: clamp(48px, 8.8vw, 90px); }
+  .changemakers-hero-tagline { max-width: 680px; }
+  .changemakers-hero-description { max-width: 560px; }
+}
+
+@media (max-width: 639px) {
+  .landing-nav { height: 70px; }
+  .landing-nav-logo { width: min(150px, 32vw); }
+  .changemakers-hero { min-height: 100svh; align-items: flex-end; }
+  .changemakers-hero-photo { object-position: 57% 25%; }
+  .changemakers-hero-shade { background: linear-gradient(180deg, rgba(37, 16, 28, .12), rgba(43, 16, 30, .5) 26%, rgba(43, 16, 30, .94) 58%, #2b101e); }
+  .changemakers-hero-content { padding: 290px 22px 48px; }
+  .changemakers-hero-title { font-size: clamp(31px, 8.5vw, 54px); letter-spacing: -.055em; }
+  .changemakers-hero-title span + span { margin-top: 6px; }
+  .changemakers-hero-tagline { margin-top: 20px; font-size: 22px; line-height: 1.35; }
+  .changemakers-hero-description { margin-top: 18px; font-size: 16px; line-height: 1.6; }
+  .changemakers-hero-actions { gap: 12px; margin-top: 28px; }
+  .changemakers-hero-actions > button { width: 100%; min-height: 54px; padding: 13px 24px; font-size: 17px; }
+}
