@@ -1,2 +1,192 @@
 /* App-level overrides */
 .App { min-height: 100vh; background: var(--surface-page); }
+
+.landing-nav {
+  --nav-progress: 0;
+  --nav-inset: max(16px, calc((100% - 1120px) / 2));
+  --nav-top-padding: clamp(16px, 4.4vw, 76px);
+  --nav-pill-padding: clamp(12px, 1.4vw, 24px);
+  --nav-pill-radius: 100px;
+  top: calc(16px * var(--nav-progress));
+  width: calc(100% - 2 * var(--nav-inset) * var(--nav-progress));
+  height: 82px;
+  padding-inline: calc(var(--nav-top-padding) + (var(--nav-pill-padding) - var(--nav-top-padding)) * var(--nav-progress));
+  transform: translateX(-50%);
+  border: 1px solid rgba(246, 172, 204, calc(.65 * var(--nav-progress)));
+  border-radius: calc(var(--nav-pill-radius) * var(--nav-progress));
+  background: rgba(255, 255, 255, calc(.95 * var(--nav-progress)));
+  backdrop-filter: blur(calc(12px * var(--nav-progress)));
+  -webkit-backdrop-filter: blur(calc(12px * var(--nav-progress)));
+  box-shadow: 0 10px 30px rgba(236, 90, 153, calc(.1 * var(--nav-progress)));
+}
+.landing-nav[data-menu-open="true"] { --nav-pill-radius: 24px; }
+.landing-nav-logo {
+  width: 196px;
+  height: auto;
+}
+.landing-nav[data-scrolled="false"] .landing-nav-logo { filter: brightness(0) invert(1); }
+.landing-nav[data-scrolled="false"] .landing-nav-links > a,
+.landing-nav[data-scrolled="false"] button[aria-controls="landing-mobile-menu"] { color: #fff; }
+.landing-nav[data-scrolled="true"] .landing-nav-links > a,
+.landing-nav[data-scrolled="true"] button[aria-controls="landing-mobile-menu"] { color: #9a2c5b; }
+.landing-nav[data-scrolled="false"] button[aria-controls="landing-mobile-menu"]:hover,
+.landing-nav[data-scrolled="false"] button[aria-controls="landing-mobile-menu"]:active { background: rgba(255, 255, 255, .14); }
+
+.landing-nav[data-scrolled="false"] .auth-nav {
+  background: rgba(33, 17, 23, .22);
+  border-color: rgba(255, 255, 255, .75);
+  padding: 0;
+  transition: border-color 200ms ease;
+}
+.landing-nav[data-scrolled="false"] .auth-nav-highlight {
+  inset: 0 auto 0 0;
+  width: 50%;
+  background: rgba(246, 202, 213, .27);
+  box-shadow: none;
+}
+.landing-nav[data-scrolled="false"] .auth-nav-highlight[data-side="left"] { border-radius: 999px 0 0 999px; }
+.landing-nav[data-scrolled="false"] .auth-nav-highlight[data-side="right"] { border-radius: 0 999px 999px 0; }
+.landing-nav[data-scrolled="false"] .auth-nav:hover .auth-nav-highlight,
+.landing-nav[data-scrolled="false"] .auth-nav:focus-within .auth-nav-highlight { background: rgba(246, 202, 213, .34); }
+.landing-nav[data-scrolled="false"] .auth-nav a { color: #fff; }
+.landing-nav[data-scrolled="false"] .auth-nav img { filter: brightness(0) invert(1); }
+.landing-nav[data-scrolled="false"] .landing-nav-register { background: #bf3165; }
+.landing-nav[data-scrolled="false"] .landing-nav-register:hover { background: #a92959; transform: translateY(-1px); }
+.landing-nav[data-scrolled="false"] .landing-nav-register:active { transform: translateY(0); }
+.landing-nav[data-scrolled="false"] > a:focus-visible,
+.landing-nav[data-scrolled="false"] .landing-nav-links a:focus-visible,
+.landing-nav[data-scrolled="false"] .auth-nav a:focus-visible,
+.landing-nav[data-scrolled="false"] .landing-nav-register:focus-visible,
+.landing-nav[data-scrolled="false"] button[aria-controls="landing-mobile-menu"]:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+@media (min-width: 1280px) {
+  .landing-nav-logo {
+    --nav-top-logo-width: clamp(196px, 15.7vw, 270px);
+    width: calc(var(--nav-top-logo-width) + (196px - var(--nav-top-logo-width)) * var(--nav-progress));
+  }
+  .landing-nav-links {
+    --nav-top-link-gap: clamp(8px, 1.05vw, 18px);
+    gap: calc(var(--nav-top-link-gap) + (8px - var(--nav-top-link-gap)) * var(--nav-progress));
+  }
+  .landing-nav-links > a {
+    --nav-top-link-size: clamp(15px, 1.23vw, 21px);
+    font-size: calc(var(--nav-top-link-size) + (14px - var(--nav-top-link-size)) * var(--nav-progress));
+    font-weight: 700;
+  }
+  .landing-nav .auth-nav {
+    --nav-top-auth-width: clamp(174px, 13vw, 222px);
+    --nav-top-auth-size: clamp(14px, 1vw, 17px);
+    width: calc(var(--nav-top-auth-width) + (184px - var(--nav-top-auth-width)) * var(--nav-progress));
+    font-size: calc(var(--nav-top-auth-size) + (13px - var(--nav-top-auth-size)) * var(--nav-progress));
+    font-weight: 700;
+  }
+  .landing-nav .auth-nav a { padding-block: calc(11px - 3px * var(--nav-progress)); }
+  .landing-nav .landing-nav-register {
+    --nav-top-register-padding: clamp(18px, 1.65vw, 28px);
+    --nav-top-register-size: clamp(14px, 1vw, 17px);
+    margin-left: calc(12px * var(--nav-progress));
+    padding-block: calc(11px - 1px * var(--nav-progress));
+    padding-inline: calc(var(--nav-top-register-padding) + (24px - var(--nav-top-register-padding)) * var(--nav-progress));
+    font-size: calc(var(--nav-top-register-size) + (14px - var(--nav-top-register-size)) * var(--nav-progress));
+    font-weight: 700;
+  }
+}
+#how, #schools, #students, #impact { scroll-margin-top: 100px; }
+
+/* Photo-led landing hero; the remaining home sections keep their own styles. */
+.changemakers-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: max(762px, 100svh);
+  overflow: hidden;
+  isolation: isolate;
+  background: #351b28;
+  color: #fff;
+}
+
+.changemakers-hero-photo {
+  position: absolute;
+  z-index: -3;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.changemakers-hero-shade {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(57, 17, 36, .94) 0%, rgba(53, 19, 34, .84) 18%, rgba(45, 23, 31, .59) 35%, rgba(36, 24, 29, .13) 64%, transparent 100%);
+}
+
+.changemakers-hero-content {
+  width: 100%;
+  padding: 192px clamp(24px, 3.6vw, 76px) 92px;
+}
+
+.changemakers-hero-title {
+  margin: 0;
+  font-size: clamp(66px, 7.4vw, 132px);
+  font-weight: 400;
+  letter-spacing: -.045em;
+  line-height: .94;
+  text-transform: uppercase;
+}
+
+.changemakers-hero-title span { display: block; }
+.changemakers-hero-title span + span { margin-top: 0; color: #f6c4d6; }
+
+.changemakers-hero-tagline {
+  max-width: 1050px;
+  margin-top: 24px;
+  font-size: clamp(22px, 2vw, 36px);
+  font-weight: 600;
+  letter-spacing: -.025em;
+  line-height: 1.35;
+}
+
+.changemakers-hero-description {
+  max-width: 690px;
+  margin-top: 24px;
+  font-size: clamp(18px, 1.4vw, 24px);
+  font-weight: 500;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.changemakers-hero-actions { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 42px; }
+.changemakers-hero-actions > button { min-height: 66px; padding: 16px 42px; font-size: clamp(17px, 1.35vw, 23px); }
+.changemakers-hero-primary { background: #d44880; box-shadow: none; }
+.changemakers-hero-primary:hover { background: #bd376b; }
+.changemakers-hero-secondary { border-color: rgba(255, 255, 255, .9); }
+
+@media (max-width: 1279px) { .landing-nav-logo { width: 170px; } }
+@media (max-width: 1023px) {
+  .changemakers-hero { min-height: max(782px, 100svh); }
+  .changemakers-hero-photo { width: 100%; object-position: 60% 35%; }
+  .changemakers-hero-shade { background: linear-gradient(90deg, rgba(43, 16, 30, .94), rgba(43, 16, 30, .75) 45%, rgba(43, 16, 30, .22)); }
+  .changemakers-hero-title { font-size: clamp(48px, 8.8vw, 90px); }
+  .changemakers-hero-tagline { max-width: 680px; }
+  .changemakers-hero-description { max-width: 560px; }
+}
+
+@media (max-width: 639px) {
+  .landing-nav { height: 70px; }
+  .landing-nav-logo { width: min(150px, 32vw); }
+  .changemakers-hero { min-height: 100svh; align-items: flex-end; }
+  .changemakers-hero-photo { object-position: 57% 25%; }
+  .changemakers-hero-shade { background: linear-gradient(180deg, rgba(37, 16, 28, .12), rgba(43, 16, 30, .5) 26%, rgba(43, 16, 30, .94) 58%, #2b101e); }
+  .changemakers-hero-content { padding: 290px 22px 48px; }
+  .changemakers-hero-title { font-size: clamp(31px, 8.5vw, 54px); letter-spacing: -.055em; }
+  .changemakers-hero-title span + span { margin-top: 6px; }
+  .changemakers-hero-tagline { margin-top: 20px; font-size: 22px; line-height: 1.35; }
+  .changemakers-hero-description { margin-top: 18px; font-size: 16px; line-height: 1.6; }
+  .changemakers-hero-actions { gap: 12px; margin-top: 28px; }
+  .changemakers-hero-actions > button { width: 100%; min-height: 54px; padding: 13px 24px; font-size: 17px; }
+}

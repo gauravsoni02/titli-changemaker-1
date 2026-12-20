@@ -207,7 +207,8 @@ export function WhereItGoes() {
                         transform: "translate3d(0, 0, 0)",
                         backfaceVisibility: "hidden",
                       }}
-                      loading="eager"
+                      loading="lazy"
+                      decoding="async"
                     />
                   </div>
                   <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-black/10 pointer-events-none"/>

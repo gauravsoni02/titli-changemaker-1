@@ -1,140 +1,44 @@
-import React, { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { CupOval, ScribbleWord } from "./ScriptAccent";
-import { TitliButton, EyebrowLabel } from "./TitliButton";
+import React from "react";
+import { TitliButton } from "./TitliButton";
 import { HERO } from "@/constants/testIds";
 
-// Warm authentic Indian community photography — Titli deployment locations
-const HERO_IMG =
-  "https://cdn.sanity.io/images/a2qr83b2/production/d3078eaf4ed94bf01b3b5eedc0fece2f6ae1d3a6-1200x1600.jpg?auto=format&fit=max&w=1100&q=80";
-const HERO_IMG_2 =
-  "https://www.titlifoundation.in/images/caro%201.png";
-
 export function Hero({ onRegisterSchool, onStartFundraiser }) {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const imgY = useTransform(scrollYProgress, [0, 1], [0, 100]);
-  const imgScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
- 
-
-  const container = { initial: {}, animate: { transition: { staggerChildren: 0.08, delayChildren: 0.35 } } };
-  const word = {
-    initial: { y: "110%", opacity: 0 },
-    animate: { y: 0, opacity: 1, transition: { duration: 0.85, ease: [0.22, 1, 0.36, 1] } },
-  };
-
   return (
-    <section
-      id="hero"
-      ref={ref}
-      data-testid={HERO.section}
-      className="relative min-h-[100vh] pt-[110px] pb-24 overflow-hidden"
-      style={{ background: "linear-gradient(180deg, var(--surface-pink) 0%, var(--surface-pink) 60%, var(--surface-page) 100%)" }}
-    >
-      
-      <div className="absolute inset-0 grain pointer-events-none" />
-
-      <div className="titli-container relative z-10 grid grid-cols-12 gap-8 md:gap-14 items-center">
-        {/* LEFT — image */}
-        <div className="col-span-12 lg:col-span-6 order-2 lg:order-1">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.94, y: 30 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: 0.5 }}
-            className="relative aspect-[4/5] rounded-[32px] overflow-hidden shadow-hero"
-          >
-            <motion.img
-              src={HERO_IMG}
-              onError={(e) => { e.currentTarget.src = HERO_IMG_2; }}
-              alt="Titli Foundation volunteers with community members"
-              style={{ y: imgY, scale: imgScale }}
-              className="absolute inset-0 w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 pointer-events-none" style={{
-              background: "linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.35) 100%)"
-            }} />
-            
-          </motion.div>
-
-          
-        </div>
-
-        {/* RIGHT — copy */}
-        <div className="col-span-12 lg:col-span-6 order-1 lg:order-2">
-          <motion.h1
-            data-testid={HERO.headline}
-            variants={container}
-            initial="initial"
-            animate="animate"
-            className="mt-2 font-sans font-extrabold tracking-tight leading-[0.98] text-[#111]"
-            style={{ fontSize: "clamp(44px, 5.5vw, 76px)" }}
-          >
-            <span className="block overflow-hidden" style={{ paddingBottom: "0.14em", marginBottom: "-0.12em" }}>
-              <motion.span variants={word} className="block whitespace-nowrap">
-                Change
-              </motion.span>
-            </span>
-            <span className="block overflow-hidden" style={{ paddingBottom: "0.14em", marginBottom: "-0.12em" }}>
-              <motion.span variants={word} className="block whitespace-nowrap">
-                begins,
-              </motion.span>
-            </span>
-            <span className="block overflow-hidden" style={{ paddingBottom: "0.14em", marginBottom: "-0.12em" }}>
-              <motion.span variants={word} className="inline-flex items-center whitespace-nowrap">
-                one
-                <CupOval size={132} className="mx-2 md:mx-3" />
-              </motion.span>
-            </span>
-            <span className="block overflow-hidden" style={{ paddingBottom: "0.14em", marginBottom: "-0.12em" }}>
-              <motion.span variants={word} className="block whitespace-nowrap">
-                at a time.
-              </motion.span>
-            </span>
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 1.35 }}
-            className="mt-6 max-w-[520px] text-[16px] md:text-[18px] leading-[1.6] text-[#4A4A4A] font-body"
-          >
-            Titli Foundation stands against period poverty across India. Now,
-            your school can join the movement — students launch fundraisers,
-            we deliver menstrual dignity to underprivileged girls in your name.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 1.5 }}
-            className="mt-9 flex flex-wrap items-center gap-3"
-          >
-            <TitliButton size="lg" onClick={onRegisterSchool} data-testid={HERO.ctaPrimary} glow>
-              Register your school
-              <span aria-hidden>→</span>
-            </TitliButton>
-            <TitliButton
-              variant="ghost"
-              size="lg"
-              onClick={onStartFundraiser}
-              data-testid={HERO.ctaSecondary}
-            >
-              I&apos;m a student — start fundraising
-            </TitliButton>
-          </motion.div>
-
+    <section id="hero" data-testid={HERO.section} className="changemakers-hero" aria-labelledby="changemakers-title">
+      <picture>
+        <source media="(max-width: 639px)" srcSet="/titli-community-hero-mobile.jpg" />
+        <img
+          src="/titli-community-hero-wide.jpg"
+          alt="A Titli Foundation volunteer and community member holding menstrual cups"
+          className="changemakers-hero-photo"
+          fetchPriority="high"
+          decoding="async"
+          width="1750"
+          height="899"
+        />
+      </picture>
+      <div className="changemakers-hero-shade" aria-hidden="true" />
+      <div className="changemakers-hero-content">
+        <h1 id="changemakers-title" data-testid={HERO.headline} className="changemakers-hero-title">
+          <span>Titli</span>
+          <span>Changemakers</span>
+        </h1>
+        <p className="changemakers-hero-tagline">Where Young Minds Come Together for a Bigger Cause.</p>
+        <p className="changemakers-hero-description">
+          Titli Foundation stands against period poverty across India.
+          Now, your school can be part of this movement. Empower
+          students to lead fundraisers and help make menstrual health
+          support accessible to girls in underserved communities.
+        </p>
+        <div className="changemakers-hero-actions">
+          <TitliButton size="lg" onClick={onRegisterSchool} data-testid={HERO.ctaPrimary} className="changemakers-hero-primary">
+            Register your school
+          </TitliButton>
+          <TitliButton variant="outlineWhite" size="lg" onClick={onStartFundraiser} data-testid={HERO.ctaSecondary} className="changemakers-hero-secondary">
+            Start fundraising
+          </TitliButton>
         </div>
       </div>
-
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 2.1, duration: 0.8 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-3 text-[11px] uppercase tracking-[0.28em] text-black/40 font-semibold"
-      >
-        <span className="w-px h-8 bg-black/25 animate-pulse" />
-        Scroll to see how it works
-      </motion.div>
     </section>
   );
 }

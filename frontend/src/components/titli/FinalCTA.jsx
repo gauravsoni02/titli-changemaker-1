@@ -45,7 +45,7 @@ export function FinalCTA({ onRegisterSchool, onStartFundraiser }) {
 
           {/* RIGHT — Students */}
           <div className="relative min-h-[520px] flex flex-col justify-between p-10 md:p-16 text-white overflow-hidden">
-            <img src={BG} alt="" className="absolute inset-0 w-full h-full object-cover"/>
+            <img loading="lazy" decoding="async" src={BG} alt="" className="absolute inset-0 w-full h-full object-cover"/>
             <div className="absolute inset-0" style={{
               background: "linear-gradient(135deg, rgba(0,0,0,0.75) 0%, rgba(236,90,153,0.55) 100%)"
             }}/>

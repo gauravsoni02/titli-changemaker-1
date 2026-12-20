@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import React, { useState } from "react";
+import { motion, AnimatePresence, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { NAV } from "@/constants/testIds";
 import { AuthNav } from "./AuthNav";
 
@@ -9,40 +9,34 @@ const LINKS = [
   { id: "students", label: "For Students", href: "#students" },
   { id: "impact", label: "Impact", href: "#impact" },
 ];
+const NAV_MORPH_DISTANCE = 280;
 
 export function Nav({ onRegisterSchool }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 32);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  const reduceMotion = useReducedMotion();
+  const { scrollY } = useScroll();
+  const scrollProgress = useTransform(scrollY, (y) => {
+    if (reduceMotion) return y > 32 ? 1 : 0;
+    return Math.max(0, Math.min(1, y / NAV_MORPH_DISTANCE));
+  });
+  const smoothedProgress = useSpring(scrollProgress, {
+    stiffness: 320,
+    damping: 36,
+    skipInitialAnimation: true,
+  });
+  const progress = reduceMotion ? scrollProgress : smoothedProgress;
+  const lightBackground = useTransform(progress, (value) => value >= 0.5);
+  useMotionValueEvent(lightBackground, "change", setScrolled);
 
   return (
     <motion.header
       data-testid={NAV.container}
-      initial={{ x: "-50%", y: -8, opacity: 0 }}
-      animate={{ x: "-50%", y: 0, opacity: 1 }}
-      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
-      className="fixed z-50 left-1/2 flex items-center justify-between overflow-visible"
-      style={{
-        transitionProperty: "top, width, height, border-radius, background-color, box-shadow, backdrop-filter, padding-left, padding-right",
-        transitionDuration: "600ms",
-        transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
-        top: scrolled ? "16px" : "0px",
-        width: scrolled ? "min(1120px, calc(100vw - 32px))" : "100vw",
-        height: "70px",
-        borderRadius: scrolled ? (mobileOpen ? "24px" : "100px") : "0px",
-        backgroundColor: scrolled ? "var(--nav-scrolled)" : "var(--nav-background)",
-        boxShadow: scrolled ? "0 10px 30px rgba(236,90,153,0.10)" : "0 2px 6px rgba(0,0,0,0.04)",
-        backdropFilter: scrolled ? "blur(12px)" : "blur(0px)",
-        WebkitBackdropFilter: scrolled ? "blur(12px)" : "blur(0px)",
-        paddingLeft: scrolled ? "clamp(12px, 2vw, 24px)" : "clamp(20px, 5vw, 64px)",
-        paddingRight: scrolled ? "clamp(8px, 1.5vw, 16px)" : "clamp(20px, 5vw, 64px)",
-      }}
+      data-scrolled={scrolled}
+      data-menu-open={mobileOpen}
+      className="landing-nav fixed z-50 left-1/2 flex items-center justify-between overflow-visible"
+      style={{ "--nav-progress": progress }}
     >
       <a
         href="#top"
@@ -52,14 +46,13 @@ export function Nav({ onRegisterSchool }) {
         <img
           src="/titli-logo.png"
           alt="Titli Foundation"
-          className="transition-all duration-500 ease-titli"
-          style={{ width: scrolled ? "min(124px, 24vw)" : "min(150px, 24vw)", height: "auto" }}
+          className="landing-nav-logo"
           draggable={false}
         />
       </a>
 
       {/* Desktop Menu Links */}
-      <div className="hidden xl:flex items-center gap-1 lg:gap-2">
+      <div className="landing-nav-links hidden xl:flex items-center gap-1 lg:gap-2">
         {LINKS.map((l) => (
           <a
             key={l.id}
@@ -73,13 +66,12 @@ export function Nav({ onRegisterSchool }) {
         ))}
         <AuthNav />
         <button
-  onClick={onRegisterSchool}
-  data-testid={NAV.donate}
-  className="ml-2 lg:ml-3 px-5 lg:px-6 py-2.5 text-[14px] font-semibold text-white bg-[#C63F78] rounded-[12px] shadow-sm hover:bg-[#A93265] active:opacity-80 transition-all duration-200 whitespace-nowrap"
-  style={{ WebkitTapHighlightColor: "transparent" }}
->
-  Register School
-</button>
+          onClick={onRegisterSchool}
+          data-testid={NAV.donate}
+          className="landing-nav-register ml-2 lg:ml-3 px-5 lg:px-6 py-2.5 text-[14px] font-semibold text-white bg-[#C63F78] border border-transparent rounded-full shadow-sm hover:bg-[#A93265] active:opacity-80 transition-all duration-200 whitespace-nowrap"
+        >
+          Register School
+        </button>
       </div>
 
       {/* Mobile account control and navigation menu */}
@@ -90,6 +82,8 @@ export function Nav({ onRegisterSchool }) {
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Toggle navigation menu"
+          aria-expanded={mobileOpen}
+          aria-controls="landing-mobile-menu"
           className="p-2 rounded-full text-[#EC5A99] hover:bg-[#FFEDF4] active:bg-[#FFD6E6] focus:outline-none transition-colors"
         >
           <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24">
@@ -104,11 +98,12 @@ export function Nav({ onRegisterSchool }) {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
+            id="landing-mobile-menu"
             initial={{ opacity: 0, y: -8, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.95 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute right-3 top-[calc(100%+8px)] w-[240px] bg-white border border-[#FFC5DE] shadow-xl rounded-2xl p-3 flex flex-col gap-1.5 z-50 text-left"
+            className="absolute right-3 top-[calc(100%+8px)] w-[240px] bg-white border border-[#FFC5DE] shadow-xl rounded-2xl p-3 flex flex-col gap-1.5 z-50 text-left xl:hidden"
           >
             {LINKS.map((l) => (
               <a

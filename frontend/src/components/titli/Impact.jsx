@@ -52,6 +52,8 @@ export function Impact() {
               <div className="grid grid-cols-5 items-center">
                 <div className="col-span-2 relative aspect-square overflow-hidden">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={s.img}
                     alt=""
                     className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-[900ms] group-hover:scale-105"
