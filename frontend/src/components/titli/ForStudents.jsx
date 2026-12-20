@@ -1,17 +1,18 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { Award, ChartNoAxesCombined, FileText, Handshake, MessagesSquare, QrCode } from "lucide-react";
 import { TitliButton } from "./TitliButton";
 import { ScribbleWord } from "./ScriptAccent";
 
 const IMG = "https://www.titlifoundation.in/images/caro%201.png";
 
 const PERKS = [
-  { icon: "✎", label: "Your own fundraising page", detail: "to share your campaign and spread the word." },
-  { icon: "⌁", label: "Easy sharing tools", detail: "with campaign links and QR codes." },
-  { icon: "❤︎", label: "Guidance and mentorship", detail: "to help you throughout your fundraising journey." },
-  { icon: "◐", label: "Skills that go beyond fundraising", detail: "— leadership, communication and storytelling." },
-  { icon: "✦", label: "Recognition for your efforts", detail: "with certificates and opportunities to grow with Titli." },
-  { icon: "☺", label: "See the impact you create", detail: "through updates on the initiatives your efforts support." },
+  { icon: FileText, label: "Your own fundraising page", detail: "to share your campaign and spread the word." },
+  { icon: QrCode, label: "Easy sharing tools", detail: "with campaign links and QR codes." },
+  { icon: Handshake, label: "Guidance and mentorship", detail: "to help you throughout your fundraising journey." },
+  { icon: MessagesSquare, label: "Skills that go beyond fundraising", detail: "— leadership, communication and storytelling." },
+  { icon: Award, label: "Recognition for your efforts", detail: "with certificates and opportunities to grow with Titli." },
+  { icon: ChartNoAxesCombined, label: "See the impact you create", detail: "through updates on the initiatives your efforts support." },
 ];
 
 export function ForStudents({ onStart }) {
@@ -44,20 +45,20 @@ export function ForStudents({ onStart }) {
             </p>
 
             <ul className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {PERKS.map((p, i) => (
+              {PERKS.map(({ icon: Icon, label, detail }, i) => (
                 <motion.li
-                  key={p.label}
+                  key={label}
                   initial={{ opacity: 0, x: -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: i * 0.06 }}
                   className="flex items-start gap-3"
                 >
-                  <span aria-hidden="true" className="flex-none w-8 h-8 rounded-full bg-[#FEF1F8] text-[#EC5A99] flex items-center justify-center font-bold text-[16px]">
-                    {p.icon}
+                  <span aria-hidden="true" className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-[#FEF1F8] text-[#C63F78]">
+                    <Icon size={17} />
                   </span>
                   <span className="text-[14px] text-[#111] leading-[1.5] font-medium pt-1">
-                    <strong>{p.label}</strong> {p.detail}
+                    <strong>{label}</strong> {detail}
                   </span>
                 </motion.li>
               ))}
