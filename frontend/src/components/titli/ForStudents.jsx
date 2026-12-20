@@ -1,17 +1,17 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { EyebrowLabel, TitliButton, Chip } from "./TitliButton";
+import { TitliButton } from "./TitliButton";
 import { ScribbleWord } from "./ScriptAccent";
 
 const IMG = "https://www.titlifoundation.in/images/caro%201.png";
 
 const PERKS = [
-  { icon: "✎", label: "A campaign page in 60 seconds" },
-  { icon: "⌁", label: "Share link, WhatsApp story, QR code" },
-  { icon: "❤︎", label: "Real-time counter — no leaderboards, no comparison" },
-  { icon: "✦", label: "Certificate for every campaign, not just the top ones" },
-  { icon: "◐", label: "Group with friends, split the effort" },
-  { icon: "☺", label: "Learn what your money actually did" },
+  { icon: "✎", label: "Your own fundraising page", detail: "to share your campaign and spread the word." },
+  { icon: "⌁", label: "Easy sharing tools", detail: "with campaign links and QR codes." },
+  { icon: "❤︎", label: "Guidance and mentorship", detail: "to help you throughout your fundraising journey." },
+  { icon: "◐", label: "Skills that go beyond fundraising", detail: "— leadership, communication and storytelling." },
+  { icon: "✦", label: "Recognition for your efforts", detail: "with certificates and opportunities to grow with Titli." },
+  { icon: "☺", label: "See the impact you create", detail: "through updates on the initiatives your efforts support." },
 ];
 
 export function ForStudents({ onStart }) {
@@ -31,9 +31,6 @@ export function ForStudents({ onStart }) {
               <div className="absolute inset-0" style={{
                 background: "linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.5) 100%)"
               }}/>
-              <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between">
-            
-              </div>
             </motion.div>
           </div>
 
@@ -43,26 +40,24 @@ export function ForStudents({ onStart }) {
               <ScribbleWord rotate={-3}>your voice</ScribbleWord>.
             </h2>
             <p className="mt-6 text-[16px] md:text-[18px] text-[#4A4A4A] leading-[1.65] max-w-[520px] font-body">
-              We built this for students, not for competition. Every campaign
-              matters. Every rupee lands. Raise ten or ten thousand — a girl
-              somewhere in India gets to sit through class without shame.
+              You don&apos;t have to be an expert to create change. All you need is a cause you believe in and the willingness to take the first step. With Titli Changemakers, turn your ideas into action, bring people together and stand up for menstrual health and dignity.
             </p>
 
             <ul className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4">
               {PERKS.map((p, i) => (
                 <motion.li
-                  key={i}
+                  key={p.label}
                   initial={{ opacity: 0, x: -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: i * 0.06 }}
                   className="flex items-start gap-3"
                 >
-                  <span className="flex-none w-8 h-8 rounded-full bg-[#FEF1F8] text-[#EC5A99] flex items-center justify-center font-bold text-[16px]">
+                  <span aria-hidden="true" className="flex-none w-8 h-8 rounded-full bg-[#FEF1F8] text-[#EC5A99] flex items-center justify-center font-bold text-[16px]">
                     {p.icon}
                   </span>
                   <span className="text-[14px] text-[#111] leading-[1.5] font-medium pt-1">
-                    {p.label}
+                    <strong>{p.label}</strong> {p.detail}
                   </span>
                 </motion.li>
               ))}

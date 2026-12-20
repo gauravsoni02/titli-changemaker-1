@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import axios from "axios";
 import { FOOTER } from "@/constants/testIds";
-import { TitliButterfly } from "./ScriptAccent";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
@@ -117,9 +116,6 @@ export function Footer() {
 
       {/* Solid pink body — signature footer look from titlifoundation.in */}
       <div className="relative pt-20 pb-10">
-        <div className="absolute top-0 right-0 opacity-15 pointer-events-none">
-          <TitliButterfly size={320}/>
-        </div>
         <div className="titli-container relative z-10">
           <div className="grid grid-cols-12 gap-8 md:gap-12 pb-16 border-b border-white/20">
             <div className="col-span-12 md:col-span-4">
