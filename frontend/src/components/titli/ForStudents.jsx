@@ -27,7 +27,7 @@ export function ForStudents({ onStart }) {
               transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
               className="relative aspect-[4/5] rounded-[32px] overflow-hidden shadow-lift"
             >
-              <img src={IMG} alt="Students collaborating" className="absolute inset-0 w-full h-full object-cover"/>
+              <img loading="lazy" decoding="async" src={IMG} alt="Students collaborating" className="absolute inset-0 w-full h-full object-cover"/>
               <div className="absolute inset-0" style={{
                 background: "linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.5) 100%)"
               }}/>

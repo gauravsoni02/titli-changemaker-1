@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import React, { useState } from "react";
+import { motion, AnimatePresence, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { NAV } from "@/constants/testIds";
 import { AuthNav } from "./AuthNav";
 
@@ -9,32 +9,34 @@ const LINKS = [
   { id: "students", label: "For Students", href: "#students" },
   { id: "impact", label: "Impact", href: "#impact" },
 ];
+const NAV_MORPH_DISTANCE = 280;
 
 export function Nav({ onRegisterSchool }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 32);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  const reduceMotion = useReducedMotion();
+  const { scrollY } = useScroll();
+  const scrollProgress = useTransform(scrollY, (y) => {
+    if (reduceMotion) return y > 32 ? 1 : 0;
+    return Math.max(0, Math.min(1, y / NAV_MORPH_DISTANCE));
+  });
+  const smoothedProgress = useSpring(scrollProgress, {
+    stiffness: 320,
+    damping: 36,
+    skipInitialAnimation: true,
+  });
+  const progress = reduceMotion ? scrollProgress : smoothedProgress;
+  const lightBackground = useTransform(progress, (value) => value >= 0.5);
+  useMotionValueEvent(lightBackground, "change", setScrolled);
 
   return (
     <motion.header
       data-testid={NAV.container}
       data-scrolled={scrolled}
-      initial={{ x: "-50%", y: -8, opacity: 0 }}
-      animate={{ x: "-50%", y: 0, opacity: 1 }}
-      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
+      data-menu-open={mobileOpen}
       className="landing-nav fixed z-50 left-1/2 flex items-center justify-between overflow-visible"
-      style={{
-        transitionProperty: "top, width, height, border-radius, background-color, box-shadow, backdrop-filter, padding-left, padding-right",
-        transitionDuration: "600ms",
-        transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
-        borderRadius: mobileOpen ? "24px" : "100px",
-      }}
+      style={{ "--nav-progress": progress }}
     >
       <a
         href="#top"
@@ -44,7 +46,7 @@ export function Nav({ onRegisterSchool }) {
         <img
           src="/titli-logo.png"
           alt="Titli Foundation"
-          className="landing-nav-logo transition-all duration-500 ease-titli"
+          className="landing-nav-logo"
           draggable={false}
         />
       </a>

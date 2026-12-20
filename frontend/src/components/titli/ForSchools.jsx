@@ -37,7 +37,7 @@ export function ForSchools({ onRegister }) {
 
         <div className="grid grid-cols-12 gap-6 md:gap-8">
           <Card index={0} className="col-span-12 md:col-span-7 min-h-[440px] bg-[#111] text-white">
-            <img src={IMG} alt="Community workshop" className="absolute inset-0 w-full h-full object-cover opacity-70 transition-transform duration-[900ms] group-hover:scale-105"/>
+            <img loading="lazy" decoding="async" src={IMG} alt="Community workshop" className="absolute inset-0 w-full h-full object-cover opacity-70 transition-transform duration-[900ms] group-hover:scale-105"/>
             <div className="absolute inset-0 bg-gradient-to-tr from-black/85 via-black/45 to-transparent" />
             <div className="relative p-8 md:p-12 flex flex-col justify-end h-full min-h-[440px]">
           
@@ -105,7 +105,7 @@ export function ForSchools({ onRegister }) {
           <Card index={4} className="col-span-12 md:col-span-4 min-h-[320px] bg-white">
             <div className="grid grid-cols-2 h-full">
               <div className="relative overflow-hidden">
-                <img src={IMG2} alt="Titli workshop" className="absolute inset-0 w-full h-full object-cover transition-transform duration-[900ms] group-hover:scale-105"/>
+                <img loading="lazy" decoding="async" src={IMG2} alt="Titli workshop" className="absolute inset-0 w-full h-full object-cover transition-transform duration-[900ms] group-hover:scale-105"/>
               </div>
               <div className="p-6 flex flex-col justify-between">
                

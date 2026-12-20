@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { lazy, Suspense, useEffect } from "react";
 import { BrowserRouter, Routes, Route, useNavigate } from "react-router-dom";
 import Lenis from "lenis";
 import "@/App.css";
@@ -17,11 +17,11 @@ import { Footer } from "@/components/titli/Footer";
 
 import { AuthProvider, useAuth } from "@/auth/AuthContext";
 
-import AuthPage from "@/pages/AuthPage";
-import AdminPage from "@/pages/AdminPage";
-import DashboardPage from "@/pages/DashboardPage";
-import SchoolRegisterPage from "@/pages/SchoolRegisterPage";
-import StudentFundraiserPage from "@/pages/StudentFundraiserPage";
+const AuthPage = lazy(() => import("@/pages/AuthPage"));
+const AdminPage = lazy(() => import("@/pages/AdminPage"));
+const DashboardPage = lazy(() => import("@/pages/DashboardPage"));
+const SchoolRegisterPage = lazy(() => import("@/pages/SchoolRegisterPage"));
+const StudentFundraiserPage = lazy(() => import("@/pages/StudentFundraiserPage"));
 
 function useLenis() {
   useEffect(() => {
@@ -33,19 +33,10 @@ function useLenis() {
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
+      autoRaf: true,
     });
 
-    function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-
-    const id = requestAnimationFrame(raf);
-
-    return () => {
-      cancelAnimationFrame(id);
-      lenis.destroy();
-    };
+    return () => lenis.destroy();
   }, []);
 }
 
@@ -108,47 +99,18 @@ function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
-        <Routes>
-          <Route path="/admin" element={<AdminPage />} />
-          <Route path="/admin/login" element={<AdminPage />} />
-
-          {/* Landing page */}
-          <Route
-            path="/"
-            element={<Landing />}
-          />
-
-          {/* Login */}
-          <Route
-            path="/login"
-            element={<AuthPage />}
-          />
-
-          {/* Signup */}
-          <Route
-            path="/signup"
-            element={<AuthPage />}
-          />
-
-          {/* School registration */}
-          <Route
-            path="/register"
-            element={<SchoolRegisterPage />}
-          />
-          
-          {/* Student fundraiser */}
-<Route
-  path="/student"
-  element={<StudentFundraiserPage />}
-/>
-
-          {/* Dashboard */}
-          <Route
-            path="/dashboard"
-            element={<DashboardPage />}
-          />
-
-        </Routes>
+        <Suspense fallback={<p role="status" className="p-6 text-center">Loading…</p>}>
+          <Routes>
+            <Route path="/" element={<Landing />} />
+            <Route path="/admin" element={<AdminPage />} />
+            <Route path="/admin/login" element={<AdminPage />} />
+            <Route path="/login" element={<AuthPage />} />
+            <Route path="/signup" element={<AuthPage />} />
+            <Route path="/register" element={<SchoolRegisterPage />} />
+            <Route path="/student" element={<StudentFundraiserPage />} />
+            <Route path="/dashboard" element={<DashboardPage />} />
+          </Routes>
+        </Suspense>
       </AuthProvider>
     </BrowserRouter>
   );

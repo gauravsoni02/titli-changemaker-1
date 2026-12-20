@@ -1,17 +1,14 @@
 import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import { TitliButton } from "./TitliButton";
 import { HERO } from "@/constants/testIds";
 
 export function Hero({ onRegisterSchool, onStartFundraiser }) {
-  const reduceMotion = useReducedMotion();
-
   return (
     <section id="hero" data-testid={HERO.section} className="changemakers-hero" aria-labelledby="changemakers-title">
       <picture>
-        <source media="(max-width: 639px)" srcSet="/titli-community-hero.jpg" />
+        <source media="(max-width: 639px)" srcSet="/titli-community-hero-mobile.jpg" />
         <img
-          src="/titli-community-hero-wide.png"
+          src="/titli-community-hero-wide.jpg"
           alt="A Titli Foundation volunteer and community member holding menstrual cups"
           className="changemakers-hero-photo"
           fetchPriority="high"
@@ -21,12 +18,7 @@ export function Hero({ onRegisterSchool, onStartFundraiser }) {
         />
       </picture>
       <div className="changemakers-hero-shade" aria-hidden="true" />
-      <motion.div
-        initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
-        className="changemakers-hero-content"
-      >
+      <div className="changemakers-hero-content">
         <h1 id="changemakers-title" data-testid={HERO.headline} className="changemakers-hero-title">
           <span>Titli</span>
           <span>Changemakers</span>
@@ -46,7 +38,7 @@ export function Hero({ onRegisterSchool, onStartFundraiser }) {
             Start fundraising
           </TitliButton>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }
