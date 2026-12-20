@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import axios from "axios";
 import { useNavigate, Link } from "react-router-dom";
 import { TitliButton } from "@/components/titli/TitliButton";
-import { ButterflyLogo } from "@/components/titli/ButterflyLogo";
 import { useAuth } from "@/auth/AuthContext";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
@@ -108,15 +107,10 @@ export default function SchoolRegisterPage() {
             <section className="hidden lg:block">
               <Link
                 to="/"
-                className="inline-flex items-center gap-3 cursor-pointer hover:opacity-85 transition-opacity"
+                className="inline-block text-[17px] font-extrabold tracking-tight text-[#EC5A99] hover:opacity-85 transition-opacity"
                 aria-label="Titli Foundation home"
               >
-                <ButterflyLogo size={72} tone="pink" />
-                <div>
-                  <div className="text-[17px] font-extrabold tracking-tight text-[#EC5A99]">
-                    Titli Foundation
-                  </div>
-                </div>
+                Titli Foundation
               </Link>
 
               <div className="mt-16 max-w-[430px]">
@@ -155,18 +149,13 @@ export default function SchoolRegisterPage() {
               </div>
             </section>
 
-            {/* MOBILE LOGO */}
+            {/* MOBILE BRAND LINK */}
             <Link
               to="/"
-              className="mb-2 inline-flex items-center gap-3 cursor-pointer lg:hidden hover:opacity-85 transition-opacity"
+              className="mb-2 inline-block text-[16px] font-extrabold text-[#EC5A99] hover:opacity-85 transition-opacity lg:hidden"
               aria-label="Titli Foundation home"
             >
-              <ButterflyLogo size={38} tone="pink" />
-              <div>
-                <div className="text-[16px] font-extrabold text-[#EC5A99]">
-                  Titli Foundation
-                </div>
-              </div>
+              Titli Foundation
             </Link>
 
             {/* REGISTRATION CARD */}

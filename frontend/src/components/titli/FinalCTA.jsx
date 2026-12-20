@@ -1,7 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { TitliButton } from "./TitliButton";
-import { TitliButterfly } from "./ScriptAccent";
 import { CTA } from "@/constants/testIds";
 
 const BG = "https://www.titlifoundation.in/images/caro%204.png";
@@ -37,9 +36,6 @@ export function FinalCTA({ onRegisterSchool, onStartFundraiser }) {
               >
                 Register school →
               </TitliButton>
-            </div>
-            <div className="absolute -bottom-6 -right-6 opacity-25 animate-flutter">
-              <TitliButterfly size={160}/>
             </div>
           </div>
 
